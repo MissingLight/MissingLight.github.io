@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An ongoing research project on a preload-regulated soft rolling-band gripper for tunable grasping and in-hand manipulation.">
+  <title>Preload-Regulated Soft Rolling-Band Gripper</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans%7CCastoro" rel="stylesheet">
+  <link rel="stylesheet" href="./moscor_static/css/bulma.min.css">
+  <link rel="stylesheet" href="./moscor_static/css/index.css">
+  <link rel="icon" href="./moscor_static/images/head_icon.png">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-size: 1rem; line-height: 1.7; }
+    .hero-body { padding-bottom: 2rem; }
+    .eyebrow { color: #27618a; font-weight: 700; letter-spacing: .08em; margin-bottom: 1rem; }
+    .venue { margin: 1rem 0; font-size: 1.15rem; }
+    .venue strong { color: #d00000; }
+    .publication-title { line-height: 1.2; }
+    .publication-links { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1.5rem; }
+    .page-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.5rem; margin-top: 1.5rem; }
+    .section { padding: 3rem 1.5rem; }
+    .soft-background { background: #f5f7f9; }
+    .overview-image { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .summary-video { display: block; width: 100%; height: auto; border-radius: 8px; background: #111; }
+    figcaption { text-align: center; margin-top: 1rem; color: #555; }
+    .feature { height: 100%; padding: 1.5rem; background: white; border: 1px solid #dce3e9; border-radius: 8px; }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .video-card { min-width: 0; margin: 0; padding: 1rem; background: #fff; border: 1px solid #dce3e9; border-radius: 10px; }
+    .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #111; border-radius: 6px; }
+    .video-card figcaption { text-align: left; margin-top: 1rem; }
+    .movie-label { display: block; color: #27618a; font-weight: 700; margin-bottom: .35rem; }
+    .video-card .title { line-height: 1.4; margin-bottom: .5rem; }
+    .video-card p { color: #555; }
+    .video-card.featured { grid-column: 1 / -1; }
+    .section-intro { max-width: 48rem; color: #555; }
+    @media (max-width: 768px) { .video-grid { grid-template-columns: 1fr; } }
+    .status { display: inline-block; margin: 1rem 0 0; padding: .3rem 1rem; border-radius: 2rem; background: #eaf2f8; color: #27618a; font-weight: 700; }
+    .figure-panel { margin: 1.5rem 0 0; }
+    .figure-panel img { background: white; }
+    .figure-panel figcaption { max-width: 48rem; margin: 1rem auto 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+    a:focus-visible { outline: 3px solid #27618a; outline-offset: 4px; }
+    @media (max-width: 600px) { .publication-title.title { font-size: 2rem; } .hero-body { padding: 2.5rem 1.25rem; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <p class="eyebrow">Soft Rolling-Band Gripper</p>
+        <h1 class="title is-2 publication-title">Preload-Regulated Soft Rolling-Band Gripper for Tunable Grasping and In-Hand Manipulation</h1>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block"><a href="https://missinglight.github.io/">Yilin Cai</a>,</span>
+          <span class="author-block"><a href="https://scholar.google.com/citations?user=dDPQH3oAAAAJ">Yue Chen</a></span>
+        </div>
+        <p class="is-size-5">Georgia Institute of Technology</p>
+        <p class="status">Work in progress</p>
+        <nav class="page-nav" aria-label="Project navigation">
+          <a href="#design">Gripper design</a>
+          <a href="#preload">Preload regulation</a>
+          <a href="#demonstrations">Video demonstrations</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="section" id="design" aria-labelledby="design-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="design-title">Gripper Design</h2>
+        <p class="section-intro">This ongoing project explores preload regulation in a soft rolling-band gripper for tunable grasping and in-hand manipulation. The prototype combines soft contact bands with a mechanism for adjusting their preload.</p>
+        <figure class="figure-panel">
+          <a href="./band_gripper/design.jpg" aria-label="View the full-resolution gripper design figure">
+            <img class="overview-image" src="./band_gripper/design.jpg" width="4358" height="1975" alt="Gripper CAD assembly and exploded view showing the rolling band, preloading slider with rack, rollers, driving gear, motors and limit switch.">
+          </a>
+          <figcaption>Gripper assembly and internal mechanism, including the soft rolling band and rack-driven preloading slider. Select the figure to view it at full resolution.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section soft-background" id="preload" aria-labelledby="preload-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="preload-title">Preload Regulation</h2>
+        <p class="section-intro">A bottle-cap manipulation example illustrates how changing the band preload affects object rotation during rolling-band motion.</p>
+        <figure class="figure-panel">
+          <a href="./band_gripper/bottle_open.jpg" aria-label="View the full-resolution preload comparison figure">
+            <img class="overview-image" src="./band_gripper/bottle_open.jpg" width="1955" height="1473" loading="lazy" alt="Bottle-cap manipulation with and without preload, with a plot comparing cap rotation against band travel at preload displacements of zero and 25 millimeters.">
+          </a>
+          <figcaption>Comparison of bottle-cap rotation without preload and with a 25 mm preload displacement. These results are part of ongoing research.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section" id="demonstrations" aria-labelledby="demo-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="demo-title">Grasping and Manipulation Demonstrations</h2>
+        <p class="section-intro">Prototype demonstrations with different objects. Select a video to play.</p>
+        <div class="video-grid">
+          <figure class="video-card">
+            <video controls playsinline preload="none" poster="./band_gripper/posters/band_gripper_chip.jpg" aria-labelledby="chip-title">
+              <source src="./band_gripper/band_gripper_chip.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./band_gripper/band_gripper_chip.mp4">Download the video</a>.
+            </video>
+            <figcaption>
+              <h3 class="title is-5" id="chip-title">Potato-chip handling</h3>
+              <p>Grasping and handling a delicate potato chip.</p>
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" poster="./band_gripper/posters/band_gripper_meter.jpg" aria-labelledby="meter-title">
+              <source src="./band_gripper/band_gripper_meter.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./band_gripper/band_gripper_meter.mp4">Download the video</a>.
+            </video>
+            <figcaption>
+              <h3 class="title is-5" id="meter-title">Meter handling</h3>
+              <p>Grasping and manipulating a meter.</p>
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" poster="./band_gripper/posters/band_gripper_screw.jpg" aria-labelledby="screw-title">
+              <source src="./band_gripper/band_gripper_screw.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./band_gripper/band_gripper_screw.mp4">Download the video</a>.
+            </video>
+            <figcaption>
+              <h3 class="title is-5" id="screw-title">Screw manipulation</h3>
+              <p>A demonstration of screw manipulation with the rolling-band gripper.</p>
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" poster="./band_gripper/posters/band_gripper_syringe.jpg" aria-labelledby="syringe-title">
+              <source src="./band_gripper/band_gripper_syringe.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./band_gripper/band_gripper_syringe.mp4">Download the video</a>.
+            </video>
+            <figcaption>
+              <h3 class="title is-5" id="syringe-title">Syringe manipulation</h3>
+              <p>A demonstration of syringe manipulation with the rolling-band gripper.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container has-text-centered content">
+      <p>Ongoing research by Yilin Cai and Yue Chen at Georgia Tech.</p>
+      <p><a href="https://missinglight.github.io/">Yilin Cai</a></p>
+      <p>Page styling adapted from the <a href="./msrcr_v2.html">MSRCR v2 project page</a> and the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template.</p>
+    </div>
+  </footer>
+</body>
+</html>
