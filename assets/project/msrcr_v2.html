@@ -25,10 +25,16 @@
     .summary-video { display: block; width: 100%; height: auto; border-radius: 8px; background: #111; }
     figcaption { text-align: center; margin-top: 1rem; color: #555; }
     .feature { height: 100%; padding: 1.5rem; background: white; border: 1px solid #dce3e9; border-radius: 8px; }
-    .media-placeholder { min-height: 12rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; border: 2px dashed #aabac7; border-radius: 8px; background: #f8fafc; }
-    .media-placeholder p { max-width: 36rem; }
-    .placeholder-label { color: #27618a; font-weight: 700; margin-bottom: .5rem; }
-    .template-note { color: #555; margin-bottom: 1.5rem; }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .video-card { min-width: 0; margin: 0; padding: 1rem; background: #fff; border: 1px solid #dce3e9; border-radius: 10px; }
+    .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #111; border-radius: 6px; }
+    .video-card figcaption { text-align: left; margin-top: 1rem; }
+    .movie-label { display: block; color: #27618a; font-weight: 700; margin-bottom: .35rem; }
+    .video-card .title { line-height: 1.4; margin-bottom: .5rem; }
+    .video-card p { color: #555; }
+    .video-card.featured { grid-column: 1 / -1; }
+    .section-intro { max-width: 48rem; color: #555; }
+    @media (max-width: 768px) { .video-grid { grid-template-columns: 1fr; } }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
     a:focus-visible { outline: 3px solid #27618a; outline-offset: 4px; }
     @media (max-width: 600px) { .publication-title.title { font-size: 2rem; } .hero-body { padding: 2.5rem 1.25rem; } }
@@ -59,7 +65,9 @@
         <nav class="page-nav" aria-label="Project navigation">
           <a href="./msrcr.html">MSRCR v1</a>
           <a href="#design">Robot design</a>
-          <a href="#demonstrations">Demonstrations</a>
+          <a href="#demonstrations">Morphology and gait library</a>
+          <a href="#planning">Self-reconfiguration</a>
+          <a href="#compliance">Compliance and control</a>
         </nav>
       </div>
     </div>
@@ -70,8 +78,8 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered" id="summary-video-title">Summary Video</h2>
         <video class="summary-video" controls playsinline preload="metadata" aria-label="MSRCR v2 project summary video">
-          <source src="../img/robots/msrcr_v2_main.mp4" type="video/mp4">
-          Your browser does not support embedded video. <a href="../img/robots/msrcr_v2_main.mp4">Download the summary video</a>.
+          <source src="./msrcr_v2/msrcr_v2_main.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="./msrcr_v2/msrcr_v2_main.mp4">Download the summary video</a>.
         </video>
       </div>
     </section>
@@ -105,35 +113,166 @@
             <p>A unified representation combines connectivity and geometry to plan grasping, release, and deformation actions.</p>
           </div></div>
         </div>
-        <!-- TODO: Replace this block with v2 CAD, an exploded-view image, or a design video. -->
-        <div class="media-placeholder">
-          <p class="placeholder-label">Design figure coming soon</p>
-          <p>Module construction, compliant joints, and docking-gripper details.</p>
+        <div class="video-grid">
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s1-title">
+              <source src="./msrcr_v2/movie_S1_Gripper.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S1_Gripper.mp4">Download Movie S1</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S1</span>
+              <h3 class="title is-5" id="movie-s1-title">Docking and undocking</h3>
+              <p>Demonstration of two- and three-gripper docking and undocking processes.</p>
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s2-title">
+              <source src="./msrcr_v2/movie_S2_Grasping.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S2_Grasping.mp4">Download Movie S2</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S2</span>
+              <h3 class="title is-5" id="movie-s2-title">Grasping and manipulation</h3>
+              <p>Grasping and manipulation of diverse objects using a single module and docking gripper.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section soft-background" id="demonstrations">
+    <section class="section soft-background" id="demonstrations" aria-labelledby="gait-title">
       <div class="container is-max-desktop">
-        <h2 class="title is-3">Morphologies and Demonstrations</h2>
-        <p class="template-note">Watch the <a href="#summary-video">summary video</a> for the main demonstrations. Individual clips and detailed figures will be added below.</p>
-        <!-- TODO: Replace the placeholders below with v2 media. Keep v1 footage on msrcr.html. -->
-        <div class="columns">
-          <div class="column"><div class="media-placeholder">
-            <h3 class="title is-5">Morphology and gait library</h3>
-            <p>Rolling, undulation, crawling, and quadrupedal walking.</p>
-            <p class="placeholder-label">Video coming soon</p>
-          </div></div>
-          <div class="column"><div class="media-placeholder">
-            <h3 class="title is-5">Self-reconfiguration</h3>
-            <p>Planned transitions between robot configurations.</p>
-            <p class="placeholder-label">Video coming soon</p>
-          </div></div>
+        <h2 class="title is-3" id="gait-title">Morphology and Gait Library</h2>
+        <p class="section-intro">Explore how one to five modules form different bodies and generate a diverse range of locomotion strategies.</p>
+        <div class="video-grid">
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s3-title">
+              <source src="./msrcr_v2/movie_S3_1module.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S3_1module.mp4">Download Movie S3</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S3</span>
+              <h3 class="title is-5" id="movie-s3-title">1 module: Rolling and brachiation</h3>
+
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s4-title">
+              <source src="./msrcr_v2/movie_S4_2Module.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S4_2Module.mp4">Download Movie S4</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S4</span>
+              <h3 class="title is-5" id="movie-s4-title">2 modules: Rolling, peristalsis and snake-like undulation</h3>
+
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s5-title">
+              <source src="./msrcr_v2/movie_S5_3Module.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S5_3Module.mp4">Download Movie S5</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S5</span>
+              <h3 class="title is-5" id="movie-s5-title">3 modules: Rolling, crawling, sprawling and snake-like undulation</h3>
+
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s6-title">
+              <source src="./msrcr_v2/movie_S6_4module.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S6_4module.mp4">Download Movie S6</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S6</span>
+              <h3 class="title is-5" id="movie-s6-title">4 modules: Hybrid locomotion and snake-like undulation</h3>
+
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s7-title">
+              <source src="./msrcr_v2/movie_S7_5Module.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S7_5Module.mp4">Download Movie S7</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S7</span>
+              <h3 class="title is-5" id="movie-s7-title">5 modules: Sprawling, crawling and hybrid locomotion</h3>
+
+            </figcaption>
+          </figure>
         </div>
-        <div class="media-placeholder">
-          <h3 class="title is-5">Integrated loco-manipulation</h3>
-          <p>Changing body form to move through constrained spaces and handle objects.</p>
-          <p class="placeholder-label">Video coming soon</p>
+      </div>
+    </section>
+
+    <section class="section" id="planning" aria-labelledby="planning-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="planning-title">Planning and Self-Reconfiguration</h2>
+        <p class="section-intro">From representing continuous deformation to planning configuration changes and integrating locomotion with manipulation.</p>
+        <div class="video-grid">
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s8-title">
+              <source src="./msrcr_v2/movie_S8_manifold.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S8_manifold.mp4">Download Movie S8</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S8</span>
+              <h3 class="title is-5" id="movie-s8-title">Deformation manifold</h3>
+              <p>Example of a deformation manifold.</p>
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s9-title">
+              <source src="./msrcr_v2/movie_S9_planning.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S9_planning.mp4">Download Movie S9</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S9</span>
+              <h3 class="title is-5" id="movie-s9-title">Self-reconfiguration planning</h3>
+              <p>Planning examples with 3, 4, 5 and 7 modules.</p>
+            </figcaption>
+          </figure>
+          <figure class="video-card featured">
+            <video controls playsinline preload="none" aria-labelledby="movie-s10-title">
+              <source src="./msrcr_v2/movie_S10_Locoreconfig.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S10_Locoreconfig.mp4">Download Movie S10</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S10</span>
+              <h3 class="title is-5" id="movie-s10-title">Loco-manipulation and self-reconfiguration</h3>
+
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-background" id="compliance" aria-labelledby="compliance-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="compliance-title">Modular Compliance and Control</h2>
+        <p class="section-intro">See the role of modular compliance and how the graphical user interface is used to operate the platform.</p>
+        <div class="video-grid">
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s11-title">
+              <source src="./msrcr_v2/movie_S11_Compliance.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S11_Compliance.mp4">Download Movie S11</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S11</span>
+              <h3 class="title is-5" id="movie-s11-title">Role of modular compliance</h3>
+
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" aria-labelledby="movie-s12-title">
+              <source src="./msrcr_v2/movie_S12_gui.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="./msrcr_v2/movie_S12_gui.mp4">Download Movie S12</a>.
+            </video>
+            <figcaption>
+              <span class="movie-label">Movie S12</span>
+              <h3 class="title is-5" id="movie-s12-title">Graphical user interface</h3>
+              <p>Demonstration of GUI usage.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
